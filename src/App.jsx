@@ -5,7 +5,7 @@ import GameScreen from './screens/game/GameScreen';
 import { useSession } from './hooks/useSession';
 
 export default function App() {
-  const { game, progress, actions } = useSession();
+  const { game, progress, canSave, actions } = useSession();
   const [screen, setScreen] = useState('menu'); // 'menu' | 'levels' | 'game'
 
   // Picking the level already in progress resumes it rather than starting over
@@ -42,6 +42,7 @@ export default function App() {
     <MenuScreen
       game={game}
       progress={progress}
+      canSave={canSave}
       onContinue={() => setScreen('game')}
       onPlay={play}
       onLevels={() => setScreen('levels')}

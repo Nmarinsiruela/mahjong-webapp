@@ -39,6 +39,28 @@ export function recordWin(progress, difficulty, level, stars) {
   return { ...progress, [difficulty]: { unlocked, stars: { ...entry.stars, [level]: best } } };
 }
 
+/**
+ * Combines two copies of progress, e.g. from two open tabs. Progress only
+ * moves forward, so the higher unlock and the best stars win; `difficulty` is
+ * a preference, so the one from `latest` wins. Returns `base` itself when
+ * `latest` adds nothing.
+ */
+export function mergeProgress(base, latest) {
+  let merged = base.difficulty === latest.difficulty ? base : { ...base, difficulty: latest.difficulty };
+  for (const id of DIFFICULTY_IDS) {
+    const entry = base[id];
+    const unlocked = Math.max(entry.unlocked, latest[id].unlocked);
+    let { stars } = entry;
+    for (const [level, best] of Object.entries(latest[id].stars)) {
+      if (best > (stars[level] ?? 0)) stars = { ...stars, [level]: best };
+    }
+    if (unlocked !== entry.unlocked || stars !== entry.stars) {
+      merged = { ...merged, [id]: { unlocked, stars } };
+    }
+  }
+  return merged;
+}
+
 /** The level the "play" button should start: the first unlocked one not yet won. */
 export function nextLevel(progress, difficulty) {
   const { unlocked, stars } = progress[difficulty];

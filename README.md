@@ -39,7 +39,7 @@ The UI only renders state and dispatches actions; every game rule is in `src/log
 | `difficulty.js` | Difficulty presets: every tuning knob in one place |
 | `levels.js` | Turns (difficulty, level) into a deterministic board |
 | `game.js` | One level being played: select, undo, hint, shuffle, and when each is allowed |
-| `progress.js` | Unlocked levels and star ratings |
+| `progress.js` | Unlocked levels and star ratings, merged across open tabs so an old tab can't wind them back |
 | `session.js` | Combines game and progress, so a win is recorded with the winning move |
 
 ### Levels

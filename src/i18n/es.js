@@ -20,6 +20,8 @@ export default {
     play: level => `Jugar el nivel ${level}`,
     chooseLevel: 'Elegir nivel',
     completed: (done, total) => `${done} de ${total} superados`,
+    notSaving: 'Tu progreso no se está guardando',
+    notSavingDetail: 'Este navegador bloquea los datos de los sitios web, así que perderás tus niveles al cerrar la página. Permite las cookies y los datos de sitios en los ajustes del navegador o del teléfono y vuelve a cargar.',
   },
 
   levels: {

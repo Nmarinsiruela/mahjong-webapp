@@ -6,7 +6,7 @@ import { nextLevel, completedCount } from '../logic/progress';
 import { tilesLeft } from '../logic/game';
 import './MenuScreen.css';
 
-export default function MenuScreen({ game, progress, onContinue, onPlay, onLevels, onDifficultyChange }) {
+export default function MenuScreen({ game, progress, canSave, onContinue, onPlay, onLevels, onDifficultyChange }) {
   const { t } = useI18n();
   const { difficulty } = progress;
   const level = nextLevel(progress, difficulty);
@@ -20,6 +20,13 @@ export default function MenuScreen({ game, progress, onContinue, onPlay, onLevel
       </div>
 
       <h1 className="menu-title">{t.titleLines[0]}<br />{t.titleLines[1]}</h1>
+
+      {!canSave && (
+        <div className="storage-warning">
+          <p className="storage-warning-title">{t.menu.notSaving}</p>
+          <p>{t.menu.notSavingDetail}</p>
+        </div>
+      )}
 
       {resumable && (
         <button type="button" className="resume ivory" onClick={onContinue}>

@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { createProgress, normalizeProgress, recordWin, nextLevel, completedCount } from '../src/logic/progress';
+import { createProgress, normalizeProgress, recordWin, mergeProgress, nextLevel, completedCount } from '../src/logic/progress';
 import { LEVEL_COUNT } from '../src/logic/levels';
 
 describe('progress', () => {
@@ -35,6 +35,26 @@ describe('progress', () => {
     progress = recordWin(progress, 'normal', 2, 3);
     expect(nextLevel(progress, 'normal')).toBe(3);
     expect(completedCount(progress, 'normal')).toBe(2);
+  });
+
+  it('merges two copies, keeping the higher unlock and the best stars of each', () => {
+    let tabA = recordWin(createProgress(), 'normal', 1, 3);
+    tabA = recordWin(tabA, 'easy', 1, 1);
+    let tabB = recordWin(createProgress(), 'normal', 1, 1);
+    tabB = recordWin(tabB, 'normal', 2, 2);
+    tabB = { ...recordWin(tabB, 'easy', 1, 3), difficulty: 'easy' };
+
+    const merged = mergeProgress(tabA, tabB);
+    expect(merged.normal).toEqual({ unlocked: 3, stars: { 1: 3, 2: 2 } });
+    expect(merged.easy).toEqual({ unlocked: 2, stars: { 1: 3 } });
+    expect(merged.hard).toEqual({ unlocked: 1, stars: {} });
+    expect(merged.difficulty).toBe('easy');
+  });
+
+  it('returns the base itself when merging in nothing new', () => {
+    const progress = recordWin(recordWin(createProgress(), 'hard', 1, 3), 'hard', 2, 2);
+    expect(mergeProgress(progress, createProgress())).toBe(progress);
+    expect(mergeProgress(progress, recordWin(createProgress(), 'hard', 1, 1))).toBe(progress);
   });
 
   it('discards malformed saved data', () => {

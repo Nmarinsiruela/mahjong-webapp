@@ -19,6 +19,8 @@ export default {
     play: level => `Play level ${level}`,
     chooseLevel: 'Choose level',
     completed: (done, total) => `${done} of ${total} completed`,
+    notSaving: 'Your progress isn’t being saved',
+    notSavingDetail: 'This browser is blocking site data, so your levels will be lost when you close the page. Allow cookies and site data in your browser or phone settings, then reload.',
   },
 
   levels: {

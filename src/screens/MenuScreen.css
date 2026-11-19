@@ -23,6 +23,22 @@
   color: var(--ivory);
 }
 
+.storage-warning {
+  padding: 0.875rem 1rem;
+  border: 1px solid rgba(232, 199, 102, 0.45);
+  border-radius: 12px;
+  background: rgba(232, 199, 102, 0.08);
+  font-size: 0.875rem;
+  line-height: 1.45;
+  color: var(--text-muted);
+}
+.storage-warning-title {
+  margin-bottom: 0.25rem;
+  font-size: 0.9375rem;
+  font-weight: 700;
+  color: var(--gold);
+}
+
 .resume {
   display: flex;
   flex-direction: column;
