@@ -1,7 +1,7 @@
 # Mahjong Solitario
 
 Mahjong solitaire for the browser, built mobile-first with React and Vite.
-There are 100 procedurally generated levels for each of three difficulties
+There are 200 procedurally generated levels for each of three difficulties
 (Easy, Normal, Hard), and every board is guaranteed to be solvable. The game
 is available in Spanish and English.
 
@@ -9,7 +9,7 @@ is available in Spanish and English.
 
 ```sh
 npm run dev      # dev server
-npm test         # game logic tests (Vitest), including all 300 levels
+npm test         # game logic tests (Vitest), including all 600 levels
 npm run lint
 npm run build
 ```
@@ -45,10 +45,11 @@ The UI only renders state and dispatches actions; every game rule is in `src/log
 ### Levels
 
 `buildLevel(difficulty, level)` is seeded from its arguments, so a level is
-always the same board. Each difficulty preset gives a range of values for
-level 1 and level 100, and the levels in between are interpolated. Progress
-comes in waves: each block of ten ends a little harder than the next block
-starts.
+always the same board. Each difficulty preset gives a range of values,
+from easiest to hardest, and each level is interpolated between them. Levels 1
+to 100 climb the whole range. Levels 101 to 200 ease off and climb again to the
+same peak, so they are never harder than level 100. Progress comes in waves:
+each block of ten ends a little harder than the next block starts.
 
 ### Solvable deals
 
@@ -66,7 +67,7 @@ difficulties pick the ones a careless player loses most often.
 
 Everything is in `src/logic/difficulty.js`. After changing it, run
 `npm test`: the level tests check that every board is valid and solvable,
-that boards grow and tighten across the 100 levels, and that harder
+that boards grow and tighten across the first 100 levels and climb again over the next 100, and that harder
 difficulties leave fewer tiles free.
 
 ### Languages

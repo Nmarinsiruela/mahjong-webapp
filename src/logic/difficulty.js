@@ -1,5 +1,5 @@
-// Difficulty presets. Ranges are [level 1, level 100] and interpolated per
-// level in levels.js. What makes a board harder:
+// Difficulty presets. Ranges are [easiest, hardest] and interpolated per
+// level in levels.js (level 1 is the easiest, 100 and 200 the hardest). What makes a board harder:
 //  - more layers and flatter tops (gain) → more tiles hidden and covered
 //  - wider aspect → longer rows, so fewer free row ends
 //  - wings → end tiles that block two rows at once

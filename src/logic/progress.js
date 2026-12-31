@@ -26,6 +26,10 @@ export function normalizeProgress(saved) {
     for (const [level, stars] of Object.entries(entry.stars ?? {})) {
       if (Number.isInteger(stars) && stars >= 1 && stars <= 3) progress[id].stars[level] = stars;
     }
+    // Beating a level always unlocks the next, even if that level didn't exist
+    // yet when the save was made (saves from when the game had 100 levels)
+    const beaten = Object.keys(progress[id].stars).map(Number).filter(Number.isInteger);
+    progress[id].unlocked = Math.min(LEVEL_COUNT, Math.max(progress[id].unlocked, ...beaten.map(l => l + 1)));
   }
   return progress;
 }

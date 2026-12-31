@@ -57,6 +57,14 @@ describe('progress', () => {
     expect(mergeProgress(progress, recordWin(createProgress(), 'hard', 1, 1))).toBe(progress);
   });
 
+  it('unlocks level 101 for saves that beat level 100 when it was the last', () => {
+    const saved = stars => normalizeProgress({ normal: { unlocked: 100, stars } });
+    expect(saved({ 99: 3, 100: 2 }).normal.unlocked).toBe(101);
+    expect(nextLevel(saved({ 99: 3 }), 'normal')).toBe(1);
+    expect(saved({ 99: 3 }).normal.unlocked).toBe(100);
+    expect(saved({ [LEVEL_COUNT]: 3 }).normal.unlocked).toBe(LEVEL_COUNT);
+  });
+
   it('discards malformed saved data', () => {
     const progress = normalizeProgress({
       difficulty: 'impossible',

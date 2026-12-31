@@ -7,7 +7,7 @@ import { expectSolvable } from './helpers';
 
 const LEVELS = Array.from({ length: LEVEL_COUNT }, (_, i) => i + 1);
 
-// Built once and shared: 300 boards
+// Built once and shared: every board of every difficulty
 const boards = Object.fromEntries(
   DIFFICULTY_IDS.map(id => [id, LEVELS.map(level => buildLevel(id, level))])
 );
@@ -51,7 +51,7 @@ describe.each(DIFFICULTY_IDS)('%s levels', difficulty => {
   });
 
   it('is deterministic', () => {
-    for (const level of [1, 37, 100]) {
+    for (const level of [1, 37, 100, 101, 200]) {
       expect(buildLevel(difficulty, level)).toEqual(boards[difficulty][level - 1]);
     }
   });
@@ -66,6 +66,18 @@ describe.each(DIFFICULTY_IDS)('%s levels', difficulty => {
 
     expect(block(90, size)).toBeGreaterThan(block(0, size) * 1.5);
     expect(block(90, freeShare)).toBeLessThan(block(0, freeShare));
+  });
+
+  it('eases off after level 100, then climbs again', () => {
+    const size = from => boards[difficulty].slice(from, from + 10)
+      .reduce((sum, b) => sum + b.positions.length, 0);
+    expect(size(100)).toBeLessThan(size(90));
+    expect(size(190)).toBeGreaterThan(size(100));
+  });
+
+  it('never repeats a board', () => {
+    const unique = new Set(boards[difficulty].map(b => JSON.stringify([b.positions, b.faces])));
+    expect(unique.size).toBe(LEVEL_COUNT);
   });
 });
 

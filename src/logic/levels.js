@@ -4,7 +4,13 @@ import { createDeal } from './deal';
 import { DIFFICULTIES } from './difficulty';
 import { MAX_TILES } from './tiles';
 
-export const LEVEL_COUNT = 100;
+export const LEVEL_COUNT = 200;
+
+// Difficulty climbs once over levels 1–100, then again over the next hundred,
+// starting from a gentler point and peaking at the same place. Changing these
+// changes boards players already know.
+const CLIMB = 100;
+const SECOND_CLIMB_START = 0.6;
 
 // New shapes are introduced as the player progresses
 const SHAPE_UNLOCKS = [
@@ -18,10 +24,11 @@ function shapesFor(level) {
   return SHAPE_UNLOCKS.filter(([from]) => level >= from).flatMap(([, shapes]) => shapes);
 }
 
-// 0 at level 1 → 1 at level 100. Each block of ten levels ends a bit harder
-// than the next one starts, so progress comes in waves rather than a ramp.
+// 0 at level 1 → 1 at levels 100 and 200. Each block of ten levels ends a bit
+// harder than the next one starts, so progress comes in waves rather than a ramp.
 function levelProgress(level) {
-  const overall = (level - 1) / (LEVEL_COUNT - 1);
+  const climbed = ((level - 1) % CLIMB) / (CLIMB - 1);
+  const overall = level <= CLIMB ? climbed : SECOND_CLIMB_START + (1 - SECOND_CLIMB_START) * climbed;
   const wave = ((level - 1) % 10) / 9;
   return Math.min(1, 0.9 * overall + 0.1 * wave);
 }
